@@ -17,29 +17,29 @@ export declare function enrichAndOrderProperties(definition: IFormDefinition): {
     name: string;
     required: any;
     type: string;
-    arrayDefinition?: IFormDefinition<string> | undefined;
-    arrayDefinitionOptions?: import("./models").IFormArrayDefinitionOptions | undefined;
-    controlHint?: string | undefined;
-    dataList?: string[] | undefined;
+    arrayDefinition?: IFormDefinition;
+    arrayDefinitionOptions?: import("./models").IFormArrayDefinitionOptions;
+    controlHint?: string;
+    dataList?: string[];
     defaultValue?: any;
-    description?: string | undefined;
-    disabled?: boolean | undefined;
-    displayName?: string | undefined;
-    displayNameCheckbox?: string | undefined;
-    enum?: import("./models").IFormPropertyValue[] | undefined;
+    description?: string;
+    disabled?: boolean;
+    displayName?: string;
+    displayNameCheckbox?: string;
+    enum?: import("./models").IFormPropertyValue[];
     extendedOptions?: {
         [name: string]: any;
-    } | undefined;
-    fieldAttributes?: import("./models").IFormFieldAttributes | undefined;
-    formGroupAttributes?: import("./models").IFormFieldAttributes | undefined;
-    labelHint?: string | undefined;
-    mapsetKeys?: import("./models").IMapsetKey[] | undefined;
-    mapsetValueDefinition?: IFormDefinitionProperty | undefined;
-    mapsetOptions?: import("./models").IMapsetOptions | undefined;
-    order?: number | undefined;
-    placeholder?: string | undefined;
-    relation?: import("./models").IFormPropertyRelation[] | undefined;
-    secret?: boolean | undefined;
+    };
+    fieldAttributes?: import("./models").IFormFieldAttributes;
+    formGroupAttributes?: import("./models").IFormFieldAttributes;
+    labelHint?: string;
+    mapsetKeys?: import("./models").IMapsetKey[];
+    mapsetValueDefinition?: IFormDefinitionProperty;
+    mapsetOptions?: import("./models").IMapsetOptions;
+    order?: number;
+    placeholder?: string;
+    relation?: import("./models").IFormPropertyRelation[];
+    secret?: boolean;
 }[];
 /**
  * Converts various values passed into the property type to known input types
@@ -58,7 +58,7 @@ export declare function massageRequired(property: IFormDefinitionProperty): any;
 export declare function check(property: IFormDefinitionProperty): boolean;
 export declare function getNewArrayRow(definition: IFormDefinition): unknown;
 export declare function getNewArrayRows(missing: number, definition: IFormDefinition): any[];
-export declare function sanitizeInitialArrayValue(definition: IFormDefinition, value?: any[], minimum?: number): unknown[];
+export declare function sanitizeInitialArrayValue(definition: IFormDefinition, value?: any[], minimum?: number): any[];
 /**
  * Converts the given value from a string to the type defined in the property definition
  *

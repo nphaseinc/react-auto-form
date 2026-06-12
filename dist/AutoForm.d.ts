@@ -65,11 +65,11 @@ export interface IAutoFormChildrenProps<Values> {
     /**
      * Fragment containing all of the form fields
      */
-    fields: JSX.Element;
+    fields: React.ReactNode;
     /**
      * The same fields as an array of separate elements
      */
-    fieldsAsArray: JSX.Element[];
+    fieldsAsArray: React.ReactNode[];
     /**
      * Function to trigger a form submit which will then trigger onSave
      */

@@ -244,7 +244,7 @@ export interface IRelationFieldsObserver {
     [key: string]: {
       [WhenActionType.ENABLE]?: Array<IWhen['value']>;
       [WhenActionType.DISABLE]?: Array<IWhen['value']>;
-    };
+    } & { [key: string]: any };
   };
 }
 

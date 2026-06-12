@@ -2,7 +2,6 @@ import React from 'react';
 import './AutoFormFormGroup.css';
 import { AutoFormDirection } from '../Form/Form';
 import { AutoFormRenderAfterField, IFormControlProps } from 'src/models';
-import { FormikErrors } from 'formik';
 export interface IAutoFormFormGroupProps extends Omit<React.HTMLProps<HTMLDivElement>, 'label'> {
     children?: React.ReactNode;
     className?: string;
@@ -13,7 +12,7 @@ export interface IAutoFormFormGroupProps extends Omit<React.HTMLProps<HTMLDivEle
     validated?: 'success' | 'error' | 'default';
     isInline?: boolean;
     helperText?: React.ReactNode;
-    helperTextInvalid?: React.ReactNode | FormikErrors<any> | Array<FormikErrors<any>>;
+    helperTextInvalid?: React.ReactNode;
     fieldId: string;
     fieldProps?: IFormControlProps;
     renderAfterField?: AutoFormRenderAfterField;

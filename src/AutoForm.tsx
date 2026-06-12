@@ -92,11 +92,11 @@ export interface IAutoFormChildrenProps<Values> {
   /**
    * Fragment containing all of the form fields
    */
-  fields: JSX.Element;
+  fields: React.ReactNode;
   /**
    * The same fields as an array of separate elements
    */
-  fieldsAsArray: JSX.Element[];
+  fieldsAsArray: React.ReactNode[];
   /**
    * Function to trigger a form submit which will then trigger onSave
    */
@@ -108,10 +108,8 @@ export const AutoForm = <Values extends FormikValues>(
 ): React.ReactElement => {
   const { getField, getPropertiesArray, getInitialValues } = useFormBuilder();
 
-  const {
-    definition: currentDefinition,
-    checkRelationsOnChange,
-  } = useDefinitionCompiler(props.definition, props.initialValue);
+  const { definition: currentDefinition, checkRelationsOnChange } =
+    useDefinitionCompiler(props.definition, props.initialValue);
   const localization = React.useMemo(
     () => ({
       listAddText: 'Add',
@@ -140,7 +138,9 @@ export const AutoForm = <Values extends FormikValues>(
 
   const validate: (
     values: Values
-  ) => void | Record<string, any> | Promise<FormikErrors<Values>> = values => {
+  ) => void | Record<string, any> | Promise<FormikErrors<Values>> = (
+    values
+  ) => {
     if (props.validate) {
       return props.validate(values, currentDefinition);
     }
@@ -167,7 +167,7 @@ export const AutoForm = <Values extends FormikValues>(
         innerRef={props.innerRef}
       >
         {({ values, touched, dirty, errors, ...rest }) => {
-          const propertyComponents = propertiesArray.map(property => {
+          const propertyComponents = propertiesArray.map((property) => {
             const err =
               typeof errors === 'object' ? errors : { [property.name]: errors };
             property.disabled = props.isEditable || property.disabled;

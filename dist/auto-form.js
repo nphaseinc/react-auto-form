@@ -381,7 +381,7 @@ var AutoFormFormGroup = function AutoFormFormGroup(_ref3) {
   }, React__default["default"].createElement(React__default["default"].Fragment, null, helperTextInvalid));
   return React__default["default"].createElement(AutoFormFormGroupBody, _extends({}, props, {
     direction: direction || 'horizontal',
-    className: classNames__default["default"]((renderHelperInvalid || renderHelperText) && 'AutoForm_FormGroup--disableMargin', className)
+    className: classNames__default["default"](!!(renderHelperInvalid || renderHelperText) && 'AutoForm_FormGroup--disableMargin', className)
   }), label && React__default["default"].createElement("label", {
     className: "AutoForm_FormGroup-formLabel",
     htmlFor: fieldId
@@ -424,81 +424,77 @@ var FormArrayComponent = function FormArrayComponent(props) {
     direction: "vertical",
     id: myId,
     "data-testid": myId
-  }, React__namespace.createElement(antd.List, {
-    className: "AutoForm_FormArray",
-    dataSource: values,
-    rowKey: function rowKey(item) {
-      return item.name;
-    },
-    renderItem: function renderItem(value, index) {
-      var fieldName = props.name + "[" + index + "]";
-      var rowValue = getInitialValues(definition, value);
-      var propertiesArray = getPropertiesArray(definition);
-      var controlGroupName = fieldName + "-array-controls";
-      var controlGroupId = toValidHtmlId(controlGroupName + "-control");
-      return React__namespace.createElement(antd.List.Item, {
-        className: "AutoForm_FormArray-listItem"
-      }, (!!options.showSortControls || !!options.rowTitle) && React__namespace.createElement(antd.Space, {
-        direction: "horizontal",
-        className: "AutoForm_FormArray-listItem-header"
-      }, React__namespace.createElement(antd.Typography.Text, _extends({
-        strong: true
-      }, arrayRowTitleAttributes, {
-        children: options.rowTitle ? index + 1 + ". " + options.rowTitle : ''
-      })), options.showSortControls && React__namespace.createElement(antd.Space, _extends({}, arrayControlAttributes, {
-        key: controlGroupName,
-        direction: "horizontal",
-        id: controlGroupId
-      }), options.showSortControls && React__namespace.createElement(React__namespace.Fragment, null, React__namespace.createElement(antd.Button, {
-        shape: "circle",
-        size: "small",
-        "data-testid": "condition-move-up",
-        onClick: function onClick() {
-          props.move(index, index - 1);
-        },
-        disabled: !(index > 0)
-      }, React__namespace.createElement(icons.UpOutlined, null)), React__namespace.createElement(antd.Button, {
-        shape: "circle",
-        size: "small",
-        "data-testid": "condition-move-down",
-        onClick: function onClick() {
-          props.move(index, index + 1);
-        },
-        disabled: !(index < values.length - 1)
-      }, React__namespace.createElement(icons.DownOutlined, null))), React__namespace.createElement(antd.Button, {
-        danger: true,
-        shape: "circle",
-        size: "small",
-        "data-testid": "condition-delete",
-        onClick: function onClick() {
-          return props.remove(index);
-        },
-        disabled: !(values.length > minElements)
-      }, React__namespace.createElement(icons.DeleteOutlined, null)))), React__namespace.createElement(antd.Divider, {
-        className: "AutoForm_FormArray-divider"
-      }), React__namespace.createElement("div", _extends({}, formGroupAttributes, {
-        className: classNames__default["default"]('AutoForm_FormArray-fields', formGroupAttributes.className)
-      }), propertiesArray.map(function (property) {
-        var propertyFieldName = fieldName + "." + property.name;
-        return getField({
-          allFieldsRequired: props.allFieldsRequired || false,
-          property: _extends({
-            controlLabelAttributes: controlLabelAttributes,
-            fieldAttributes: fieldAttributes,
-            formGroupAttributes: formGroupAttributes
-          }, property, {
-            key: propertyFieldName,
-            name: propertyFieldName
-          }),
-          uploadFile: props.uploadFile,
-          renderFileName: props.renderFileName,
-          renderCustomField: props.renderCustomField,
-          onChangeCustom: props.onChangeCustom,
-          value: rowValue[property.name]
-        });
-      })));
-    }
-  }), React__namespace.createElement(antd.Button, {
+  }, React__namespace.createElement("div", {
+    className: "AutoForm_FormArray"
+  }, values.map(function (value, index) {
+    var fieldName = props.name + "[" + index + "]";
+    var rowValue = getInitialValues(definition, value);
+    var propertiesArray = getPropertiesArray(definition);
+    var controlGroupName = fieldName + "-array-controls";
+    var controlGroupId = toValidHtmlId(controlGroupName + "-control");
+    return React__namespace.createElement("div", {
+      className: "AutoForm_FormArray-listItem",
+      key: fieldName
+    }, (!!options.showSortControls || !!options.rowTitle) && React__namespace.createElement(antd.Space, {
+      orientation: "horizontal",
+      className: "AutoForm_FormArray-listItem-header"
+    }, React__namespace.createElement(antd.Typography.Text, _extends({
+      strong: true
+    }, arrayRowTitleAttributes, {
+      children: options.rowTitle ? index + 1 + ". " + options.rowTitle : ''
+    })), options.showSortControls && React__namespace.createElement(antd.Space, _extends({}, arrayControlAttributes, {
+      key: controlGroupName,
+      orientation: "horizontal",
+      id: controlGroupId
+    }), options.showSortControls && React__namespace.createElement(React__namespace.Fragment, null, React__namespace.createElement(antd.Button, {
+      shape: "circle",
+      size: "small",
+      "data-testid": "condition-move-up",
+      onClick: function onClick() {
+        props.move(index, index - 1);
+      },
+      disabled: !(index > 0)
+    }, React__namespace.createElement(icons.UpOutlined, null)), React__namespace.createElement(antd.Button, {
+      shape: "circle",
+      size: "small",
+      "data-testid": "condition-move-down",
+      onClick: function onClick() {
+        props.move(index, index + 1);
+      },
+      disabled: !(index < values.length - 1)
+    }, React__namespace.createElement(icons.DownOutlined, null))), React__namespace.createElement(antd.Button, {
+      danger: true,
+      shape: "circle",
+      size: "small",
+      "data-testid": "condition-delete",
+      onClick: function onClick() {
+        return props.remove(index);
+      },
+      disabled: !(values.length > minElements)
+    }, React__namespace.createElement(icons.DeleteOutlined, null)))), React__namespace.createElement(antd.Divider, {
+      className: "AutoForm_FormArray-divider"
+    }), React__namespace.createElement("div", _extends({}, formGroupAttributes, {
+      className: classNames__default["default"]('AutoForm_FormArray-fields', formGroupAttributes.className)
+    }), propertiesArray.map(function (property) {
+      var propertyFieldName = fieldName + "." + property.name;
+      return getField({
+        allFieldsRequired: props.allFieldsRequired || false,
+        property: _extends({
+          controlLabelAttributes: controlLabelAttributes,
+          fieldAttributes: fieldAttributes,
+          formGroupAttributes: formGroupAttributes
+        }, property, {
+          key: propertyFieldName,
+          name: propertyFieldName
+        }),
+        uploadFile: props.uploadFile,
+        renderFileName: props.renderFileName,
+        renderCustomField: props.renderCustomField,
+        onChangeCustom: props.onChangeCustom,
+        value: rowValue[property.name]
+      });
+    })));
+  })), React__namespace.createElement(antd.Button, {
     "data-testid": "form-array-control-add-another-item-button",
     onClick: function onClick() {
       return props.push(getNewArrayRow(definition));
@@ -728,8 +724,8 @@ var FormSelectComponent = function FormSelectComponent(props) {
     helperText = _getHelperText.helperText,
     helperTextInvalid = _getHelperText.helperTextInvalid;
   var isValid = getValidationState(props);
-  var _props$property$field = props.property.fieldAttributes,
-    fieldAttributes = _objectWithoutPropertiesLoose(_props$property$field, _excluded2);
+  var _ref = props.property.fieldAttributes || {},
+    fieldAttributes = _objectWithoutPropertiesLoose(_ref, _excluded2);
   return React__namespace.createElement(AutoFormFormGroup, _extends({
     label: props.property.displayName,
     labelHint: props.property.labelHint

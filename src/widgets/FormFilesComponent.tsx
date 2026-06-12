@@ -3,12 +3,14 @@ import { DeleteOutlined, UploadOutlined } from '@ant-design/icons';
 import { IFormFilesControlProps } from '../models';
 import { getHelperText, getValidationState, toValidHtmlId } from './helpers';
 import { AutoFormFormGroup } from 'src/components';
-import { Button, Input, Upload } from 'antd';
+import { Button, Input, Space, Upload } from 'antd';
 import { RcFile } from 'antd/lib/upload';
 import classNames from 'classnames';
 import './FormFilesComponent.css';
 
-export const FormFilesComponent: React.FunctionComponent<IFormFilesControlProps> = props => {
+export const FormFilesComponent: React.FunctionComponent<
+  IFormFilesControlProps
+> = (props) => {
   const { value, onChange, ...field } = props.field;
   const id = toValidHtmlId(field.name);
 
@@ -52,12 +54,11 @@ export const FormFilesComponent: React.FunctionComponent<IFormFilesControlProps>
       helperText={helperText}
       helperTextInvalid={helperTextInvalid}
     >
-      <Input.Group
+      <Space.Compact
         className={classNames(
           'AutoForm_FormFilesComponent',
           !!value && 'AutoForm_FormFilesComponent--withValue'
         )}
-        compact
       >
         {!!value && (
           <>
@@ -90,7 +91,7 @@ export const FormFilesComponent: React.FunctionComponent<IFormFilesControlProps>
         >
           <UploadOutlined /> {!value && props.localization.fileUploadText}
         </Upload.Dragger>
-      </Input.Group>
+      </Space.Compact>
     </AutoFormFormGroup>
   );
 };

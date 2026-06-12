@@ -6,10 +6,11 @@ import { AutoFormDirection } from '../Form/Form';
 import { Tooltip } from 'antd';
 import { QuestionCircleOutlined } from '@ant-design/icons';
 import { AutoFormRenderAfterField, IFormControlProps } from 'src/models';
-import { FormikErrors } from 'formik';
 
-export interface IAutoFormFormGroupProps
-  extends Omit<React.HTMLProps<HTMLDivElement>, 'label'> {
+export interface IAutoFormFormGroupProps extends Omit<
+  React.HTMLProps<HTMLDivElement>,
+  'label'
+> {
   children?: React.ReactNode;
   className?: string;
   label?: React.ReactNode;
@@ -19,14 +20,16 @@ export interface IAutoFormFormGroupProps
   validated?: 'success' | 'error' | 'default';
   isInline?: boolean;
   helperText?: React.ReactNode;
-  helperTextInvalid?: React.ReactNode | FormikErrors<any> | Array<FormikErrors<any>>;
+  helperTextInvalid?: React.ReactNode;
   fieldId: string;
   fieldProps?: IFormControlProps;
   renderAfterField?: AutoFormRenderAfterField;
 }
 
-interface IAutoFormFormGroupBodyProps
-  extends Omit<React.HTMLProps<HTMLDivElement>, 'label'> {
+interface IAutoFormFormGroupBodyProps extends Omit<
+  React.HTMLProps<HTMLDivElement>,
+  'label'
+> {
   className?: string;
   direction: AutoFormDirection;
 }
@@ -103,7 +106,7 @@ export const AutoFormFormGroup: React.FC<IAutoFormFormGroupProps> = ({
       {...props}
       direction={direction || 'horizontal'}
       className={classNames(
-        (renderHelperInvalid || renderHelperText) &&
+        !!(renderHelperInvalid || renderHelperText) &&
           'AutoForm_FormGroup--disableMargin',
         className
       )}

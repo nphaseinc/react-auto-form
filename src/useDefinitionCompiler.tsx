@@ -49,15 +49,15 @@ const syncDefinitionAndFieldsState = ({
   setFieldValue,
   initialValues,
 }: ISyncDefinitionAndFieldsState) => {
-  Object.keys(relations[fieldName]).forEach(linkedFieldName => {
+  Object.keys(relations[fieldName]).forEach((linkedFieldName) => {
     Object.keys(relations[fieldName][linkedFieldName]).forEach(
-      whenActionKey => {
+      (whenActionKey: WhenActionType | string) => {
         if (relations[fieldName][linkedFieldName][whenActionKey]) {
           let whenExpression: boolean | Record<string, any> = false;
 
           relations[fieldName][linkedFieldName][
             whenActionKey as WhenActionType
-          ]!.some(whenValue => {
+          ]!.some((whenValue) => {
             if (typeof whenValue === 'function') {
               whenExpression = whenValue(fieldValue, initDefinition);
             } else if (whenValue === fieldValue) {
@@ -68,7 +68,7 @@ const syncDefinitionAndFieldsState = ({
 
           if (
             whenActionKey === WhenActionType.ENABLE
-              ? !whenExpression
+            ? !whenExpression
               : whenExpression
           ) {
             if (setFieldValue !== undefined) {
@@ -110,9 +110,8 @@ export function useDefinitionCompiler(
   initDefinition: IFormDefinition,
   initialValue: any
 ) {
-  const [relationObserver, setRelationObserver] = React.useState<
-    IRelationFieldsObserver
-  >({});
+  const [relationObserver, setRelationObserver] =
+    React.useState<IRelationFieldsObserver>({});
   const [definition, setDefinition] = React.useState<IFormDefinition>({});
   const prev = React.useRef<any>({ initDefinition: null, initialValue: null });
 
@@ -128,13 +127,13 @@ export function useDefinitionCompiler(
 
       Object.entries(initDefinition).forEach(([fieldKey, fieldValue]) => {
         if (Array.isArray(fieldValue.relation)) {
-          fieldValue.relation.forEach(relation => {
+          fieldValue.relation.forEach((relation) => {
             if (
               relation.action !== undefined &&
               Array.isArray(relation.when) &&
               relation.when.length
             ) {
-              relation.when.forEach(condition => {
+              relation.when.forEach((condition) => {
                 updateRelationObserverList(
                   relations,
                   relation.action as WhenActionType,
@@ -151,7 +150,7 @@ export function useDefinitionCompiler(
 
       const newDefinition = { ...initDefinition };
 
-      Object.keys(relations).forEach(key => {
+      Object.keys(relations).forEach((key) => {
         syncDefinitionAndFieldsState({
           fieldName: key,
           fieldValue:

@@ -7,7 +7,7 @@ import { IFormDefinition, IFormDefinitionProperty, IFormErrors } from './models'
  *
  * @param properties
  */
-export declare function toFormDefinition(properties: IFormDefinition): IFormDefinition<string>;
+export declare function toFormDefinition(properties: IFormDefinition): IFormDefinition;
 /**
  * Maps an API ConfigurationProperty object to an autoform IFormDefinitionPropertyObject
  *
@@ -35,14 +35,14 @@ export declare function validateConfiguredProperties(properties: IFormDefinition
  * @param getErrorString
  * @param values
  */
-export declare function validateRequiredProperties<T>(definition: IFormDefinition | IFormDefinition, getErrorString: (name: string) => string, values?: T, prefix?: string): IFormErrors<T>;
+export declare function validateRequiredProperties<T extends Record<string, any>>(definition: IFormDefinition | IFormDefinition, getErrorString: (name: string) => string, values?: T, prefix?: string): IFormErrors<T>;
 /**
  * Stringifies non-complex types in a property map
  *
  * @param values
  */
-export declare function coerceFormValues(values: any): {};
+export declare function coerceFormValues(values: any): Record<string, any>;
 export declare const getAutocompleteAttr: ({ secret, }: {
     name: string;
-    secret?: boolean | undefined;
+    secret?: boolean;
 }) => "new-password" | undefined;

@@ -6,5 +6,5 @@ export declare function useDefinitionCompiler(initDefinition: IFormDefinition, i
         initialValues: Record<string, any>;
         setFieldValue: (field: string, value: any) => void;
     }) => void;
-    definition: IFormDefinition<string>;
+    definition: IFormDefinition;
 };

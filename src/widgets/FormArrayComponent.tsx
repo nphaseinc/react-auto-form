@@ -8,7 +8,7 @@ import { useFormBuilder } from '../useFormBuilder';
 import { getNewArrayRow } from '../utils';
 import { toValidHtmlId } from './helpers';
 import { AutoFormFormGroupBody } from 'src/components/FormGroup';
-import { Button, Divider, List, Space, Typography } from 'antd';
+import { Button, Divider, Space, Typography } from 'antd';
 import {
   DeleteOutlined,
   DownOutlined,
@@ -18,8 +18,9 @@ import {
 import './FormArrayComponent.css';
 import classNames from 'classnames';
 
-export const FormArrayComponent: React.FunctionComponent<IFormArrayControlProps &
-  IFormControlProps> = props => {
+export const FormArrayComponent: React.FunctionComponent<
+  IFormArrayControlProps & IFormControlProps
+> = (props) => {
   if (typeof props.property.arrayDefinition === 'undefined') {
     return (
       <div className="alert alert-warning">
@@ -38,27 +39,23 @@ export const FormArrayComponent: React.FunctionComponent<IFormArrayControlProps 
   const arrayControlAttributes = options.arrayControlAttributes || {};
   const arrayRowTitleAttributes = options.arrayRowTitleAttributes || {};
   const minElements = options.minElements || 0;
-  const values =
+  const values: Array<any> =
     props.form.values[props.name] || props.property.defaultValue || [];
   const myId = toValidHtmlId(props.name);
-
   return (
     <AutoFormFormGroupBody direction="vertical" id={myId} data-testid={myId}>
-      <List
-        className="AutoForm_FormArray"
-        dataSource={values}
-        rowKey={(item: any) => item.name}
-        renderItem={(value, index) => {
+      <div className="AutoForm_FormArray">
+        {values.map((value, index) => {
           const fieldName = `${props.name}[${index}]`;
           const rowValue = getInitialValues(definition, value);
           const propertiesArray = getPropertiesArray(definition);
           const controlGroupName = `${fieldName}-array-controls`;
           const controlGroupId = toValidHtmlId(`${controlGroupName}-control`);
           return (
-            <List.Item className="AutoForm_FormArray-listItem">
+            <div className="AutoForm_FormArray-listItem" key={fieldName}>
               {(!!options.showSortControls || !!options.rowTitle) && (
                 <Space
-                  direction="horizontal"
+                  orientation="horizontal"
                   className="AutoForm_FormArray-listItem-header"
                 >
                   <Typography.Text
@@ -74,7 +71,7 @@ export const FormArrayComponent: React.FunctionComponent<IFormArrayControlProps 
                     <Space
                       {...arrayControlAttributes}
                       key={controlGroupName}
-                      direction="horizontal"
+                      orientation="horizontal"
                       id={controlGroupId}
                     >
                       {options.showSortControls && (
@@ -125,7 +122,7 @@ export const FormArrayComponent: React.FunctionComponent<IFormArrayControlProps 
                   formGroupAttributes.className
                 )}
               >
-                {propertiesArray.map(property => {
+                {propertiesArray.map((property) => {
                   const propertyFieldName = `${fieldName}.${property.name}`;
 
                   return getField({
@@ -146,10 +143,10 @@ export const FormArrayComponent: React.FunctionComponent<IFormArrayControlProps 
                   });
                 })}
               </div>
-            </List.Item>
+            </div>
           );
-        }}
-      />
+        })}
+      </div>
       <Button
         data-testid="form-array-control-add-another-item-button"
         onClick={() => props.push(getNewArrayRow(definition))}

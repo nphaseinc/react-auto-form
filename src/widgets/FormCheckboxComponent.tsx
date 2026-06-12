@@ -5,7 +5,9 @@ import { AutoFormFormGroup } from 'src/components';
 import { IFormControlProps } from '../models';
 import { getValidationState, toValidHtmlId } from './helpers';
 
-export const FormCheckboxComponent: React.FunctionComponent<IFormControlProps> = props => {
+export const FormCheckboxComponent: React.FunctionComponent<
+  IFormControlProps
+> = (props) => {
   const { value, onChange, ...field } = props.field;
   const id = toValidHtmlId(field.name);
   const handleChange = (event: CheckboxChangeEvent) => {
@@ -22,7 +24,7 @@ export const FormCheckboxComponent: React.FunctionComponent<IFormControlProps> =
       fieldId={id}
       isValid={getValidationState(props)}
       helperText={props.property.description}
-      helperTextInvalid={props.form.errors[props.field.name]}
+      helperTextInvalid={props.form.errors[props.field.name] as React.ReactNode}
     >
       <Checkbox
         {...props.property.fieldAttributes}

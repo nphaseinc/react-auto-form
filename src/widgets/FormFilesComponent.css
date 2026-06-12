@@ -1,3 +1,7 @@
+.AutoForm_FormFilesComponent {
+  width: 100%;
+}
+
 .AutoForm_FormFilesComponent > span {
   width: 100%;
 }
@@ -8,7 +12,9 @@
   border-bottom-style: solid;
 }
 
-.AutoForm_FormFilesComponent-dragger.ant-upload:not(.ant-upload-disabled):focus-within {
+.AutoForm_FormFilesComponent-dragger.ant-upload:not(
+    .ant-upload-disabled
+  ):focus-within {
   border-color: #40a9ff;
 }
 

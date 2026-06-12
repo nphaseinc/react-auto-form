@@ -2,7 +2,7 @@ import * as React from 'react';
 import { IFormControlProps } from '../models';
 import { getHelperText, getValidationState, toValidHtmlId } from './helpers';
 import { AutoFormFormGroup } from 'src/components';
-import { Input, Select } from 'antd';
+import { Input, Select, Space } from 'antd';
 
 interface IDuration {
   label: string;
@@ -40,10 +40,12 @@ function calculateValue(duration: IDuration, value: number) {
   return value * duration.value;
 }
 
-export const FormDurationComponent: React.FunctionComponent<IFormControlProps> = props => {
+export const FormDurationComponent: React.FunctionComponent<
+  IFormControlProps
+> = (props) => {
   const { value, onChange, ...field } = props.field;
   // find the highest duration that keeps the duration above 1
-  const index = durations.findIndex(d => !(value / d.value >= 1.0)) - 1;
+  const index = durations.findIndex((d) => !(value / d.value >= 1.0)) - 1;
   // if the index is invalid than we use the highest available duration.
   const initialDuration = durations[index] || durations[durations.length - 1];
   const [duration, setDuration] = React.useState(initialDuration);
@@ -69,6 +71,7 @@ export const FormDurationComponent: React.FunctionComponent<IFormControlProps> =
   };
 
   const id = toValidHtmlId(field.name);
+  const durationId = `${id}-duration`;
   const { helperText, helperTextInvalid } = getHelperText(
     props.field.name,
     props.property.description,
@@ -87,7 +90,7 @@ export const FormDurationComponent: React.FunctionComponent<IFormControlProps> =
       helperText={helperText}
       helperTextInvalid={helperTextInvalid}
     >
-      <Input.Group compact>
+      <Space.Compact style={{ width: '100%' }}>
         <Input
           {...props.property.fieldAttributes}
           data-testid={id}
@@ -101,16 +104,18 @@ export const FormDurationComponent: React.FunctionComponent<IFormControlProps> =
           style={{ ...props.property?.fieldAttributes?.style, width: '70%' }}
         />
         <Select
+          data-testid={durationId}
+          id={durationId}
           style={{ width: '30%' }}
           disabled={props.form.isSubmitting || props.property.disabled}
           value={duration.value}
-          options={durations.map(d => ({
+          options={durations.map((d) => ({
             label: d.label,
             value: d.value,
           }))}
           onSelect={handleSelect}
         />
-      </Input.Group>
+      </Space.Compact>
     </AutoFormFormGroup>
   );
 };

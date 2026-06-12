@@ -1,20 +1,18 @@
 {
   "compilerOptions": {
-    "baseUrl": "./",
+    "rootDir": "./src",
     "module": "esnext",
-    "target": "es6",
+    "target": "esnext",
     "lib": ["es6", "dom"],
     "sourceMap": true,
     "allowJs": false,
     "jsx": "react",
-    "moduleResolution": "node",
     "forceConsistentCasingInFileNames": true,
     "noImplicitReturns": true,
     "noImplicitThis": true,
     "noImplicitAny": true,
     "importHelpers": true,
     "strictNullChecks": true,
-    "suppressImplicitAnyIndexErrors": true,
     "noUnusedLocals": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -24,7 +22,13 @@
     "jsxFragmentFactory": "React.Fragment",
     "strict": true,
     "resolveJsonModule": true,
-    "noEmit": true
+    "types": ["node", "jest", "@testing-library/jest-dom"],
+    "ignoreDeprecations": "6.0",
+    "noEmit": true,
+    "paths": {
+      "src/*": ["./src/*"],
+      "src": ["./src/index.ts"]
+    }
   },
   "include": ["src/**/*", "../.jest/**/*"],
   "exclude": [".storybook", "node_modules", "dist", "stories"]

@@ -4,7 +4,9 @@ import { IFormControlProps } from '../models';
 import { getHelperText, getValidationState, toValidHtmlId } from './helpers';
 import { AutoFormFormGroup } from 'src/components';
 
-export const FormSelectComponent: React.FunctionComponent<IFormControlProps> = props => {
+export const FormSelectComponent: React.FunctionComponent<IFormControlProps> = (
+  props
+) => {
   const isMultiple =
     props.property.fieldAttributes && props.property.fieldAttributes.multiple;
   const { onChange, onBlur, value, ...field } = props.field;
@@ -45,10 +47,9 @@ export const FormSelectComponent: React.FunctionComponent<IFormControlProps> = p
     props.form.errors
   );
   const isValid = getValidationState(props);
-  const {
-    allowEmptyValue,
-    ...fieldAttributes
-  } = props.property.fieldAttributes!;
+
+  const { allowEmptyValue, ...fieldAttributes } =
+    props.property.fieldAttributes || {};
 
   return (
     <AutoFormFormGroup
