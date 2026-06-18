@@ -14,7 +14,7 @@
   "license": "MIT",
   "devDependencies": {
     "@ant-design/icons": "^5.2.4",
-    "@babel/core": "^7.20.5",
+    "@babel/core": "^7.29.6",
     "@babel/eslint-parser": "^7.19.1",
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "@babel/preset-env": "^7.20.2",
